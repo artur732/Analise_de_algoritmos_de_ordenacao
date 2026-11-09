@@ -60,7 +60,7 @@ int main() {
     fim_codigo = clock();
 
     //encontramos o tempo total que o algorítmo demorou para ser concluído
-    tempo_total = (double)(fim - inicio)/CLOCKS_PER_SEC;
+    tempo_total = (double)(fim_codigo - comeco_codigo)/CLOCKS_PER_SEC;
 
     printf("Tempo gasto de: %f segundos\n", tempo_total);
     printf("Tempo em minutos: %f", tempo_total/60);
