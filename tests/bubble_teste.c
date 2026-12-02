@@ -25,13 +25,10 @@ int main() {
 
     srand(time(0));
     clock_t comeco_codigo, fim_codigo;
-    int tamanho_array = 1000;
+    int tamanho_array = 200000;
     double tempo_total=0;
     int array[tamanho_array];
     int cont =0;
-
-
-    comeco_codigo = clock();
 
     //array ordenado
     for(int i = 0; i<tamanho_array; i++) {
@@ -39,9 +36,11 @@ int main() {
         array[i] = i;
     }
 
+    comeco_codigo = clock();
+
     /////////////////////////////////////////////////////////////
 
-    array = buble_sort(array, tamanho_array);
+    buble_sort(array, tamanho_array);
 
     /////////////////////////////////////////////////////////////
 

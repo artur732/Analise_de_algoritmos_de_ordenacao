@@ -1,36 +1,24 @@
 //feito a partir do slide
-void quick_sort_inicio(int *array, int pos, int max) {
 
-    if(pos>=max) {
-        return;
-    }
+//algorítmo retirado de:
+//https://stackoverflow.com/questions/55008384/can-quicksort-be-implemented-in-c-without-stack-and-recursion
 
-    int down=pos;
-    int up=max;
-    int pivo=array[pos];
+bool quickSort(int *arr, int elements) {
 
-    while(down < up) {
+  #define  MAX_LEVELS  250000
 
-        while(down < max && array[down] <= pivo) {
-            down++;
-        }
+  static int beg[MAX_LEVELS], end[MAX_LEVELS];
+  int  piv,i=0, L, R ;
 
-        while(up > pos && array[up] > pivo) {
-            up--;
-        }
-
-        if(down < up) {
-
-            int aux=array[down];
-            array[down] = array[up];
-            array[up] = aux;
-        }
-    }
-
-    array[pos] = array[up];
-    array[up] = pivo;
-
-    quick_sort_inicio(array, pos, up-1);
-    quick_sort_inicio(array, up+1, max);
-
-}
+  beg[0]=0; end[0]=elements;
+  while (i>=0) {
+    L=beg[i]; R=end[i]-1;
+    if (L<R) {
+      piv=arr[L]; if (i==MAX_LEVELS-1) return false;
+      while (L<R) {
+        while (arr[R]>=piv && L<R) R--; if (L<R) arr[L++]=arr[R];
+        while (arr[L]<=piv && L<R) L++; if (L<R) arr[R--]=arr[L]; }
+      arr[L]=piv; beg[i+1]=L+1; end[i+1]=end[i]; end[i++]=L; }
+    else {
+      i--; }}
+  return true; }

@@ -1,4 +1,4 @@
-int* buble_sort_melhor(int *array, int max) {
+int* bubble_sort_melhor(int *array, int max) {
 
     for(int j=0; j<max; j++) {
         int trocou = 0;
@@ -11,7 +11,7 @@ int* buble_sort_melhor(int *array, int max) {
                 array[i] = array[i+1];
                 array[i+1] = aux;
 
-                trocou = true;
+                trocou = 1;
             }
         }
 

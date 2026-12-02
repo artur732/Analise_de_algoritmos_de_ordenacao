@@ -1,7 +1,7 @@
 /**
-    Padrão de teste a ser seguido nas aplicações
+    Padrï¿½o de teste a ser seguido nas aplicaï¿½ï¿½es
 
-    Tamanho dos array utilizados em cada uma das aplicações:
+    Tamanho dos array utilizados em cada uma das aplicaï¿½ï¿½es:
 
     1000, 2000, 5000, 10000, 15000, 25000, 30000,35000
 */
@@ -11,22 +11,22 @@
 
 int main() {
 
-    //semente para o uso de números aleatórios
+    //semente para o uso de nï¿½meros aleatï¿½rios
     srand(time(0));
 
     //utilizando ferramenta da timr.h para poder contar o tempo
-    //gasto com o algorítmo
+    //gasto com o algorï¿½tmo
     clock_t comeco_codigo, fim_codigo;
 
-    //tamnaho do array utilizado, valor que varia em cada uma das aplicações
+    //tamnaho do array utilizado, valor que varia em cada uma das aplicaï¿½ï¿½es
     int tamanho_array = 0;
     double tempo_total=0;
     int array[tamanho_array];
     int cont =0;
 
     /////////////////////////////////////////////////////////////////////////////////////////////////
-    ///aqui, atribuímos valores a cada posição do array (seja através de números ordenados,
-    ///aleatórios ou inversamente ordenados
+    ///aqui, atribuï¿½mos valores a cada posiï¿½ï¿½o do array (seja atravï¿½s de nï¿½meros ordenados,
+    ///aleatï¿½rios ou inversamente ordenados
     //exemplos:
 
     //array ordenado
@@ -35,16 +35,16 @@ int main() {
         array[i] = i;
     }
 
-    //array aleatório
+    //array aleatï¿½rio
     for(int i=0; i<tamanho_array; i++) {
 
         array[i] = rand();
     }
 
     //array inversamente ordenado
-    for(int i - tamanho_array-1; i>=0; i--) {
+    for(int i = tamanho_array - 1; i >= 0; i--) {
 
-        array[cont] = tamanho_array;
+        array[cont] = i;
         cont++;
     }
     /////////////////////////////////////////////////////////////////////////////////////////////////
@@ -53,13 +53,13 @@ int main() {
     comeco_codigo = clock();
 
     /////////////////////////////////////////////////////////////
-    ///aqui colocamos o algorítmo de ordenação
+    ///aqui colocamos o algorï¿½tmo de ordenaï¿½ï¿½o
     /////////////////////////////////////////////////////////////
 
     //tempo final
     fim_codigo = clock();
 
-    //encontramos o tempo total que o algorítmo demorou para ser concluído
+    //encontramos o tempo total que o algorï¿½tmo demorou para ser concluï¿½do
     tempo_total = (double)(fim_codigo - comeco_codigo)/CLOCKS_PER_SEC;
 
     printf("Tempo gasto de: %f segundos\n", tempo_total);
